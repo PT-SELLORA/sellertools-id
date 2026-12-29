@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 const BASE_URL = "https://sellertools.id";
@@ -6,7 +7,7 @@ const BASE_URL = "https://sellertools.id";
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "SellerTools.id — AI Reply Otomatis untuk Shopee Seller Center",
+    default: "SellerTools.id | AI Reply Otomatis untuk Shopee Seller",
     template: "%s | SellerTools.id",
   },
   description:
@@ -79,6 +80,8 @@ export default function RootLayout({
         "@id": `${BASE_URL}/#organization`,
         name: "PT Sellora Digital",
         url: BASE_URL,
+        description:
+          "Penerbit SellerTools.id, ekstensi Chrome yang membantu seller Shopee membalas chat pembeli secara otomatis menggunakan AI berbasis knowledge base toko.",
         logo: {
           "@type": "ImageObject",
           url: `${BASE_URL}/icons/icon-128.png`,
@@ -134,7 +137,16 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-1WFS39PWT1"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-1WFS39PWT1');`}
+        </Script>
+      </body>
     </html>
   );
 }
